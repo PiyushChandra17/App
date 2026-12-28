@@ -93,7 +93,9 @@ function RulePageBase({titleKey, testID, hash}: RulePageBaseProps) {
     const [isSaving, setIsSaving] = useState(false);
     const [shouldShowError, setShouldShowError] = useState(false);
     const [shouldUpdateMatchingTransactions, setShouldUpdateMatchingTransactions] = useState(false);
-    const {isLoading, startWithLoading} = usePressLoading({isLoading: isSaving});
+    const {isLoading, startWithLoading} = usePressLoading({
+        isLoading: isSaving,
+    });
     const styles = useThemeStyles();
 
     useEffect(() => () => clearDraftRule(), []);
@@ -243,7 +245,7 @@ function RulePageBase({titleKey, testID, hash}: RulePageBaseProps) {
                         value={form?.report}
                         onPress={() => navigateTo(EXPENSE_RULE_INPUT_IDS.REPORT, hash)}
                     />
-                    <View style={[styles.flexRow, styles.alignItemsCenter, styles.ml5, styles.mr8, styles.optionRow]}>
+                    <View style={[styles.flexRow, styles.alignItemsCenter, styles.ml5, styles.mr4, styles.optionRow]}>
                         <ToggleSettingOptionRow
                             isActive={form?.createReport ?? false}
                             onToggle={(isEnabled) => {
